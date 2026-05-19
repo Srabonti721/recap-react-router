@@ -7,13 +7,17 @@ import Home from './components/Home/Home.jsx'
 import Post from './components/Post/Post.jsx'
 import Users from './components/Users/Users.jsx'
 
+// const userPromise = fetch('https://jsonplaceholder.typicode.com/users').then(res=>res.json())
+
 const router = createBrowserRouter([
   {path:"/",
    Component:Root,
    children:[
     {index:true, Component:Home},
     {path:'post', Component:Post},
-    {path:"users", Component:Users}
+    {path:"users", 
+      loader : ()=>fetch ('https://jsonplaceholder.typicode.com/users'),
+      Component:Users}
    ]
   }
 ])
