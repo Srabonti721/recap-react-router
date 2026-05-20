@@ -10,6 +10,7 @@ import Photos from './components/Photos/Photos.jsx'
 import Comments from './components/Comments/Comments.jsx'
 import CommentDetails from './components/Comments/CommentDetails.jsx'
 import UserDetails from './components/Users/UserDetails.jsx'
+import PostDetails from './components/Post/PostDetails.jsx'
 
 const postPromise = fetch('https://jsonplaceholder.typicode.com/posts').then(res => res.json())
 
@@ -27,7 +28,9 @@ const router = createBrowserRouter([
           </Suspense>
       },
       {
-        path: "posts/:"
+        path: "posts/:postId",
+        loader:({params})=>fetch(`https://jsonplaceholder.typicode.com/posts/${params.postId}`),
+        Component:PostDetails
       },
       {
         path: "users",

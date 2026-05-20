@@ -1,7 +1,9 @@
 import React from 'react';
+import { useNavigate } from 'react-router';
 
 const SinglePost = ({ post }) => {
-    console.log(post);
+const navigate = useNavigate()
+    // console.log(post);
 
     return (
         <div className=" bg-gray-100 card">
@@ -9,7 +11,7 @@ const SinglePost = ({ post }) => {
                 <div>
                     <h1 className="text-xl font-semibold">{post.title}</h1>
                     <p className="py-6">{post.body}</p>
-                    <button className="btn btn-primary">Get Started</button>
+                    <button onClick={()=>navigate(`/posts/${post.id}`)} className="btn btn-primary">Get Started</button>
                 </div>
             </div>
         </div>
