@@ -1,8 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router';
 
 const User = ({user}) => {
-    console.log(user);
-    const {name, email,phone, username} = user
+    // console.log(user);
+    const navigate = useNavigate();
+    const {id,name, email,phone, username} = user
     return (
 <div className="card  bg-base-100 shadow-sm">
   <div className="card-body">
@@ -20,7 +22,7 @@ const User = ({user}) => {
   </div>
 </div>
     <div className="mt-6">
-      <button className="btn btn-primary btn-block">Subscribe</button>
+      <button onClick={()=>navigate(`/users/${id}`)} className="btn btn-primary btn-block">Subscribe</button>
     </div>
   </div>
 </div>

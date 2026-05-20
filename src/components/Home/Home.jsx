@@ -3,7 +3,7 @@ import React from 'react';
 const Home = () => {
     return (
         <div>
-            <h2>home component</h2>
+            <img src="https://keyholesoftware.com/wp-content/uploads/React-Router.jpg.webp" alt="" />
         </div>
     );
 };

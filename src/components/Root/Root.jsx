@@ -13,8 +13,7 @@ const Root = () => {
                 <div className='w-1/4 '>
                     <SideBar></SideBar>
                 </div>
- <Outlet></Outlet>
-               
+                <Outlet></Outlet>
             </div>
             <Footer></Footer>
         </div>
