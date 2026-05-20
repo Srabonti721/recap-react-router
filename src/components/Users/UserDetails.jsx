@@ -1,10 +1,12 @@
 import React from 'react';
-import { useLoaderData, useNavigate } from 'react-router';
+import { useLoaderData, useNavigate, useParams } from 'react-router';
 
 const UserDetails = () => {
     const navigate = useNavigate();
     const user = useLoaderData()
     console.log("user comming", user);
+    const {userId} = useParams()
+    console.log(userId);
     
     return (
         <div className='border m-2 p-2 rounded-2xl border-amber-500'>

@@ -1,11 +1,13 @@
 import React from 'react';
 import Home from '../Home/Home';
 import Navbar from '../Navbar/Navbar';
-import { Outlet } from 'react-router';
+import { Outlet, useNavigation } from 'react-router';
 import Footer from '../Footer/Footer';
 import SideBar from '../SideBar/SideBar';
 
 const Root = () => {
+    const navigation = useNavigation();
+    const isNavigation = Boolean(navigation.location)
     return (
         <div>
             <Navbar></Navbar>
@@ -13,6 +15,9 @@ const Root = () => {
                 <div className='w-1/4 '>
                     <SideBar></SideBar>
                 </div>
+                {
+                    isNavigation && <p className='text-3xl'> loading...</p>
+                }
                 <Outlet></Outlet>
             </div>
             <Footer></Footer>

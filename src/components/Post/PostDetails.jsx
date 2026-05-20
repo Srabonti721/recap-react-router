@@ -1,7 +1,10 @@
-import React from 'react';
-import { useLoaderData, useNavigate } from 'react-router';
+import React, { use } from 'react';
+import { useLoaderData, useNavigate, useParams } from 'react-router';
 
 const PostDetails = () => {
+    const {userId} = useParams()
+    console.log(userId);
+    
     const navigate = useNavigate()
     const post = useLoaderData()
     console.log(post);
